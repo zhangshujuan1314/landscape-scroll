@@ -1,0 +1,91 @@
+/* CSS — 国风山水画卷 */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  overflow: hidden;
+  background: #1a1410;
+  font-family: "STSong", "SimSun", "Songti SC", "Noto Serif SC", serif;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#canvas {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* 诗句卡片 */
+.poem-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  background: linear-gradient(135deg, rgba(30, 20, 10, 0.92), rgba(40, 30, 20, 0.95));
+  border: 1px solid rgba(180, 150, 100, 0.4);
+  border-radius: 4px;
+  padding: 28px 36px;
+  max-width: 400px;
+  text-align: center;
+  z-index: 100;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), 0 0 80px rgba(180, 140, 80, 0.08);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: auto;
+}
+
+.poem-card.hidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+  pointer-events: none;
+}
+
+.poem-text {
+  color: #d4c8b0;
+  font-size: 1.3em;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.poem-author {
+  color: #9a8a70;
+  font-size: 0.85em;
+  letter-spacing: 0.12em;
+}
+
+/* 交互提示 */
+.hint {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(200, 180, 150, 0.6);
+  font-size: 0.82em;
+  letter-spacing: 0.06em;
+  z-index: 90;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+
+.hint.fading { opacity: 0.15; }
+
+/* 信息面板 */
+.info-panel {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  color: rgba(200, 180, 150, 0.5);
+  font-size: 0.75em;
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+  .poem-card { max-width: 85vw; padding: 20px 24px; }
+  .poem-text { font-size: 1.1em; }
+  .hint { font-size: 0.7em; bottom: 16px; }
+}
